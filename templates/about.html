@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}About • Safe Passage{% endblock %}
+
+{% block content %}
+<section class="card about">
+  <div class="avatar">
+    <picture>
+      <source srcset="{{ url_for('static', filename='images/aditya.jpg') }}" type="image/jpeg">
+      <img src="{{ url_for('static', filename='images/aditya.jpg') }}" alt="Aditya Singh portrait" />
+    </picture>
+  </div>
+  <div>
+    <h1>Aditya Singh</h1>
+    <p><strong>VIT-AP University</strong></p>
+    <p>
+      I'm Aditya Singh, a developer from VIT-AP University. I’m passionate about building practical systems that bridge sensors and the web.
+      This project explores capturing motion and location data in the browser to help map and flag road anomalies.
+    </p>
+    <p>
+      Beyond academics, I enjoy refining user experiences—keeping interfaces clean, responsive, and purposeful.
+      If you'd like to collaborate or share feedback, feel free to reach out.
+    </p>
+  </div>
+</section>
+{% endblock %}

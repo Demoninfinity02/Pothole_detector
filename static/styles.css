@@ -1,0 +1,62 @@
+/* Global styles */
+:root{
+  --bg: #0b1020;
+  --panel: #121a2b;
+  --text: #e8eefc;
+  --muted: #9fb0d3;
+  --brand: #6ea8fe;
+  --ok: #2ecc71;
+  --warn: #f1c40f;
+  --err: #e74c3c;
+  --border: #23314f;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #0a0f1d 0%, #0e1630 100%);
+  color: var(--text);
+}
+
+.container{ width: min(1100px, 92vw); margin: 0 auto; padding: 1.25rem; }
+
+.site-header{ position: sticky; top:0; backdrop-filter: blur(6px); background: rgba(14,22,48,0.6); border-bottom:1px solid var(--border); z-index:10; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; }
+.brand{ color: var(--text); font-weight: 700; text-decoration:none; font-size: 1.1rem; letter-spacing:.3px }
+.nav a{ color: var(--muted); text-decoration:none; margin-left: 1rem; }
+.nav a:hover{ color: var(--text); }
+
+.site-footer{ border-top:1px solid var(--border); margin-top:2rem; color: var(--muted); background:#0c1429; }
+.site-footer .container{ padding: 1.25rem; }
+
+h1,h2,h3{ color: var(--text); margin: .25rem 0 .5rem; }
+p{ color: var(--muted); line-height: 1.6; }
+code{ background: #0e1a36; color: #d7e1ff; padding: .15rem .35rem; border-radius: 6px; border:1px solid var(--border); }
+
+.card{ background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin: 1rem 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.row{ margin: .5rem 0; }
+
+button{ appearance:none; border:1px solid var(--border); background: #0f1a33; color: var(--text); padding: .6rem 1rem; border-radius: 10px; cursor:pointer; }
+button:hover{ background:#132044; }
+
+.ok{ color: var(--ok); }
+.warn{ color: var(--warn); }
+.err{ color: var(--err); }
+
+.grid{ display:grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* About page */
+.about{ display:grid; gap: 1.5rem; grid-template-columns: minmax(140px, 220px) 1fr; align-items:start; }
+.about .avatar{ width:100%; border-radius: 16px; background:#0d1934; border:1px solid var(--border); overflow:hidden; display:block; }
+.about .avatar img{ width:100%; height:auto; aspect-ratio: 1 / 1; object-fit: cover; display:block; }
+.about > div:last-child{ align-self: center; }
+.about h1{ margin: 0; }
+
+@media (max-width: 900px){
+  .about{ grid-template-columns: 140px 1fr; }
+}
+@media (max-width: 600px){
+  .about{ grid-template-columns: 1fr; }
+  .about .avatar{ width: 66%; margin: 0 auto; }
+  .about > div:last-child{ align-self: start; }
+}
